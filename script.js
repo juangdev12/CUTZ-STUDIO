@@ -599,8 +599,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
       const ultimaReserva = localStorage.getItem('cutz_last_booking');
       const ahora = Date.now();
-      if (ultimaReserva && (ahora - Number(ultimaReserva) < 120000)) {
-        showFeedback('Aguardá unos minutos antes de realizar otra reserva desde este dispositivo.', false);
+      if (ultimaReserva && (ahora - Number(ultimaReserva) < 5000)) {
+        showFeedback('Aguardá unos segundos antes de registrar otro turno.', false);
         return;
       }
 
