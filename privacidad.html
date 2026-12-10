@@ -3,65 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
-  <title>Política de Privacidad | Cutz Barber</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <title>Política de Privacidad | Cutz Studio</title>
+  <link rel="icon" type="image/png" href="images/logo-5.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-legal">Ir al contenido</a>
 
-  <header>
-    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
-      <a href="index.html" aria-label="Inicio" style="color: var(--gold); text-decoration: none; font-weight: 700; font-size: 1.2rem; font-family: 'Syne', sans-serif;">
-        Cutz Studio
+  <header class="site-header">
+    <div class="wrap header-container">
+      <a href="index.html" class="logo-link" aria-label="Cutz Studio Inicio">
+        <img src="images/logo-5.png" alt="" class="header-logo" width="34" height="42">
+        <span class="logo-wordmark">Cutz <span>Studio</span></span>
       </a>
-      <a class="btn ghost" href="index.html" style="font-size: 0.75rem; padding: 0.6rem 1rem;">Volver al Sitio</a>
+      <a class="btn-secondary btn-sm" href="index.html">Volver al sitio</a>
     </div>
   </header>
 
-  <main style="padding: 3rem 0 5rem;">
-    <div class="wrap" style="max-width: 800px; margin: 0 auto;">
-      <div class="eyebrow">Protección de Datos</div>
-      <h2 class="m" style="margin-bottom: 2rem;">Política de <em>Privacidad</em></h2>
+  <main id="contenido-legal" class="legal-main">
+    <div class="wrap">
+      <article class="legal-doc">
+        <h1>Política de <em>Privacidad</em></h1>
+        <p class="legal-updated">En <strong>Cutz Studio</strong> resguardamos la privacidad de tus datos personales conforme a la <strong>Ley N° 25.326 de Protección de Datos Personales</strong> de la República Argentina.</p>
 
-      <div style="background: var(--bg2); border: 1px solid var(--line); padding: 2rem; border-radius: 8px; line-height: 1.7; color: var(--tx);">
-        
-        <p style="color: var(--mut); margin-bottom: 1.5rem;">
-          En <strong>Cutz Studio</strong> nos comprometemos a resguardar la privacidad y la seguridad de tus datos personales, en estricto cumplimiento con la <strong>Ley N° 25.326 de Protección de Datos Personales</strong> de la República Argentina.
-        </p>
+        <section class="legal-section">
+          <h2>1. Datos que recopilamos</h2>
+          <p>Recopilamos únicamente la información necesaria para procesar y gestionar tus reservas:</p>
+          <ul>
+            <li>Nombre y apellido junto a tu teléfono de contacto (WhatsApp).</li>
+            <li>Detalles del turno: servicio, fecha y franja horaria elegida.</li>
+          </ul>
+        </section>
 
-        <h3 style="color: var(--gold); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">1. Datos que recopilamos</h3>
-        <p style="color: var(--mut); margin-bottom: 1rem;">
-          Recopilamos únicamente la información necesaria para procesar tus reservas:<br>
-          • Nombre completo y teléfono de contacto (WhatsApp).<br>
-          • Detalles del turno (servicio, fecha y hora elegida).
-        </p>
+        <section class="legal-section">
+          <h2>2. Uso de la información</h2>
+          <p>Tus datos se utilizan de manera exclusiva para agendar, recordar, confirmar o modificar tus turnos de barbería y responder consultas. <strong>No vendemos, cedemos ni comercializamos tus datos</strong> ni enviamos comunicaciones masivas.</p>
+        </section>
 
-        <h3 style="color: var(--gold); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">2. Uso de la información</h3>
-        <p style="color: var(--mut); margin-bottom: 1rem;">
-          Tus datos se utilizan de manera exclusiva para agendar, recordar, confirmar o modificar tus reservas de barbería y responder a tus consultas. <strong>No vendemos ni comercializamos tus datos ni enviamos correo masivo o SPAM.</strong>
-        </p>
+        <section class="legal-section">
+          <h2>3. Seguridad y almacenamiento</h2>
+          <p>La información de agenda se almacena en base de datos cifrada (Supabase) con acceso restringido exclusivamente al personal autorizado de Cutz Studio.</p>
+        </section>
 
-        <h3 style="color: var(--gold); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">3. Seguridad y Almacenamiento</h3>
-        <p style="color: var(--mut); margin-bottom: 1rem;">
-          Tus datos se almacenan de forma segura en bases de datos cifradas (Supabase) con acceso estrictamente restringido al personal autorizado de la barbería.
-        </p>
-
-        <h3 style="color: var(--gold); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">4. Tus Derechos (Ley 25.326)</h3>
-        <p style="color: var(--mut); margin-bottom: 1rem;">
-          Conforme a la Ley 25.326, tienes derecho a <strong>acceder, rectificar, actualizar o solicitar la supresión</strong> de tus datos personales de nuestra base de datos en cualquier momento. Para ejercer estos derechos, comunícate con nosotros vía WhatsApp al <strong>+54 9 2478 51-6972</strong> o directamente en nuestro local.
-        </p>
-
-      </div>
+        <section class="legal-section">
+          <h2>4. Tus derechos (Ley 25.326)</h2>
+          <p>Podés solicitar el acceso, rectificación, actualización o supresión de tus datos en cualquier momento escribiendo por WhatsApp al <strong class="tabular">+54 9 2478 51-6972</strong> o acercándote al estudio en Urquiza 398, Arrecifes.</p>
+        </section>
+      </article>
     </div>
   </main>
 
-  <footer>
-    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <span>&copy; 2026 Cutz Barber. Todos los derechos reservados.</span>
-      <a href="index.html" style="color: var(--mut); text-decoration: none; font-size: 0.85rem;">Ir al inicio</a>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Cutz Studio · Arrecifes, Buenos Aires.</span>
+      <div class="footer-links">
+        <a href="terminos.html">Términos y Condiciones</a>
+        <a href="index.html">Ir al inicio</a>
+      </div>
     </div>
   </footer>
-
 </body>
 </html>

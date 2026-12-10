@@ -3,595 +3,737 @@
 <head>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
-  <title>Panel de Administración | Cutz Barber</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <title>Agenda y Turnos | Cutz Studio Admin</title>
+  <link rel="icon" type="image/png" href="images/logo-5.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Estilos de la pantalla de Login */
-    #login-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .login-card {
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      padding: 2.5rem;
-      border-radius: 8px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    }
-    .admin-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-    .stat-card {
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      padding: 1.5rem;
-      border-radius: 6px;
-    }
-    .stat-card small {
-      display: block;
-      color: var(--mut);
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      margin-bottom: 0.5rem;
-    }
-    .stat-card span {
-      font-size: 2rem;
-      font-weight: 300;
-      color: var(--gold);
-    }
-    .admin-actions-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .filter-btns {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      background: var(--bg2);
-      color: var(--mut);
-      border: 1px solid var(--line);
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: all 0.3s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--gold);
-      color: #0a0a0a;
-      border-color: var(--gold);
-      font-weight: 600;
-    }
-    .manual-form-container {
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      padding: 1.8rem;
-      border-radius: 6px;
-      margin-bottom: 2.5rem;
-      display: none;
-    }
-    .manual-form-container.open {
-      display: block;
-    }
-    .table-container {
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-    th {
-      background: rgba(0,0,0,0.3);
-      padding: 1.2rem;
-      color: var(--gold);
-      font-weight: 500;
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--line);
-    }
-    td {
-      padding: 1.2rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.95rem;
-      vertical-align: middle;
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
-    .datetime-badge {
-      display: inline-flex;
-      flex-direction: column;
-      background: rgba(200, 169, 106, 0.08);
-      border: 1px solid rgba(200, 169, 106, 0.2);
-      border-radius: 6px;
-      padding: 0.5rem 0.8rem;
-      min-width: 140px;
-    }
-    .datetime-date {
-      font-size: 0.8rem;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 500;
-    }
-    .datetime-time {
-      font-size: 1.15rem;
-      color: var(--tx);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .badge {
-      display: inline-block;
-      padding: 0.3rem 0.7rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(200, 169, 106, 0.15);
-      color: var(--gold);
-      border: 1px solid rgba(200, 169, 106, 0.3);
-    }
-    .btn-wa-action {
-      background: rgba(37, 211, 102, 0.1);
-      color: #25d366;
-      border: 1px solid rgba(37, 211, 102, 0.3);
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: background 0.2s;
-      margin-right: 0.5rem;
-      margin-bottom: 0.3rem;
-    }
-    .btn-wa-action:hover {
-      background: #25d366;
-      color: #000;
-    }
-    .btn-delete-action {
-      background: transparent;
-      color: #ff5555;
-      border: 1px solid rgba(255, 85, 85, 0.3);
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: all 0.2s;
-    }
-    .btn-delete-action:hover {
-      background: #ff5555;
-      color: #fff;
-    }
-  </style>
 </head>
 <body>
+  <a class="skip-link" href="#admin-main">Ir a la agenda</a>
 
-  <!-- Pantalla de Login -->
-  <div id="login-overlay">
-    <div class="login-card">
-      <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--gold);">Panel Admin</h2>
-      <p style="color: var(--mut); font-size: 0.9rem; margin-bottom: 1.5rem;">Ingresa tus credenciales para continuar.</p>
+  <div id="login-overlay" class="admin-login-overlay">
+    <div class="admin-login-card">
+      <div class="admin-monogram" aria-hidden="true">CS</div>
+      <h1>Panel Admin</h1>
+      <p class="admin-login-sub">Ingresá tus credenciales para ver y organizar la agenda.</p>
       <form id="login-form">
-        <input type="email" id="admin-user" required placeholder="Correo electrónico" class="modern-input" style="margin-bottom: 1rem; text-align: center;">
-        <input type="password" id="admin-pass" required placeholder="Contraseña" class="modern-input" style="margin-bottom: 1rem; text-align: center;">
-        <button type="submit" class="btn" style="width: 100%;">Ingresar</button>
+        <div class="admin-login-fields">
+          <div class="field-group">
+            <label for="admin-user">Correo electrónico</label>
+            <input type="email" id="admin-user" required autocomplete="email" placeholder="admin@cutzstudio.com" class="field-input">
+          </div>
+          <div class="field-group">
+            <label for="admin-pass">Contraseña</label>
+            <input type="password" id="admin-pass" required autocomplete="current-password" placeholder="Contraseña" class="field-input">
+          </div>
+        </div>
+        <button type="submit" id="btn-login-submit" class="btn btn-full"><span>Ingresar</span></button>
       </form>
-      <p id="login-error" style="color: #ff5555; font-size: 0.85rem; margin-top: 1rem; display: none;">Usuario o contraseña incorrectos.</p>
+      <div id="login-error" class="booking-feedback" role="alert" hidden>Usuario o contraseña incorrectos.</div>
     </div>
   </div>
 
-  <header>
-    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
-      <a href="index.html" aria-label="Inicio" style="color: var(--gold); text-decoration: none; font-weight: 700; font-size: 1.2rem; font-family: 'Syne', sans-serif;">
-        Cutz Studio <span style="font-weight: 300; font-size: 0.9rem; color: var(--mut);">| Admin</span>
+  <header class="site-header">
+    <div class="wrap header-container">
+      <a href="index.html" class="logo-link" aria-label="Cutz Studio Inicio">
+        <img src="images/logo-5.png" alt="" class="header-logo" width="34" height="42">
+        <span class="logo-wordmark">Cutz <span>Agenda</span></span>
       </a>
-      <div class="hr" style="display: flex; align-items: center; gap: 0.5rem;">
-        <button onclick="cerrarSesion()" class="btn ghost" style="font-size: 0.75rem; padding: 0.6rem 1rem;">Cerrar Sesión</button>
-        <a class="btn ghost" href="index.html" style="font-size: 0.75rem; padding: 0.6rem 1rem;">Ver Sitio</a>
+      <div class="header-actions">
+        <a class="btn-secondary btn-sm" href="index.html"><span>Ver sitio</span></a>
+        <button type="button" id="btn-logout" class="btn-secondary btn-sm"><span>Salir</span></button>
       </div>
     </div>
   </header>
 
-  <main style="padding: 2rem 0 5rem;">
+  <main id="admin-main" class="admin-main">
     <div class="wrap">
-      <div class="eyebrow">Panel de Control</div>
-      <h2 class="m">Gestión de <em>Turnos</em></h2>
-      <p class="r" style="margin-bottom: 2rem;">Monitoreá en tiempo real las reservas y gestioná la agenda de la barbería.</p>
-      
-      <!-- Tarjetas de Estadísticas -->
-      <div class="admin-stats">
-        <div class="stat-card">
-          <small>Total Reservas</small>
-          <span id="stat-total">-</span>
-        </div>
-        <div class="stat-card">
-          <small>Turnos para Hoy</small>
+      <div class="admin-page-head">
+        <h1>Agenda de <em>Turnos</em></h1>
+        <p>Visualizá tus reservas ordenadas por día, buscá clientes o cargá un turno manual.</p>
+      </div>
+
+      <section class="admin-stats" aria-label="Resumen de agenda">
+        <div class="admin-stat">
+          <small>Para hoy</small>
           <span id="stat-hoy">-</span>
         </div>
-        <div class="stat-card">
-          <small>Próximos días</small>
+        <div class="admin-stat">
+          <small>Próximos</small>
           <span id="stat-futuros">-</span>
         </div>
-      </div>
-
-      <!-- Barra de acciones y filtros -->
-      <div class="admin-actions-bar">
-        <div class="filter-btns">
-          <button class="filter-btn active" onclick="filtrarTurnos('todos', this)">Todos</button>
-          <button class="filter-btn" onclick="filtrarTurnos('hoy', this)">Hoy</button>
-          <button class="filter-btn" onclick="filtrarTurnos('futuros', this)">Próximos</button>
+        <div class="admin-stat">
+          <small>Activos</small>
+          <span id="stat-total">-</span>
         </div>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <button onclick="toggleFormularioManual()" class="filter-btn" style="background: var(--gold); color: #0a0a0a; font-weight: 600;">➕ Nuevo Turno</button>
-          <button onclick="cargarTurnos()" class="filter-btn" style="color: var(--gold); border-color: var(--gold);">🔄 Actualizar</button>
+      </section>
+
+      <div id="next-turno-wrap" class="next-turno-wrap" hidden></div>
+
+      <div class="admin-controls">
+        <div class="admin-controls-top">
+          <div class="segmented-tabs" id="segmented-tabs" role="tablist" aria-label="Filtrar agenda">
+            <div class="segmented-indicator" id="segmented-indicator" aria-hidden="true"></div>
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="hoy">
+              <span>Hoy</span>
+              <span class="tab-count" id="count-hoy">0</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="futuros">
+              <span>Próximos</span>
+              <span class="tab-count" id="count-futuros">0</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="todos">
+              <span>Todos</span>
+              <span class="tab-count" id="count-todos">0</span>
+            </button>
+          </div>
+
+          <div class="admin-toolbar-actions">
+            <button type="button" id="btn-open-manual" class="btn btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Nuevo turno</span>
+            </button>
+            <button type="button" id="btn-refresh" class="btn-secondary btn-sm btn-refresh" aria-label="Actualizar agenda">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>Actualizar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-search-wrap">
+          <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label for="admin-search" class="sr-only">Buscar turno por nombre, teléfono o servicio</label>
+          <input type="search" id="admin-search" class="field-input admin-search-input" placeholder="Buscar por nombre o teléfono...">
+          <button type="button" id="btn-clear-search" class="search-clear-btn" aria-label="Limpiar búsqueda" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
         </div>
       </div>
 
-      <!-- Formulario para Cargar Turno Manual con Validación -->
-      <div id="form-manual" class="manual-form-container">
-        <h3 style="font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--gold);">Registrar Turno Manual (Teléfono / WhatsApp / Local)</h3>
-        <form id="manual-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background: transparent; border: none; padding: 0;">
-          <div>
-            <label style="font-size: 0.85rem;">Nombre del Cliente</label>
-            <input type="text" id="m-nombre" required placeholder="Ej: Carlos Gómez" style="padding: 0.7rem; font-size: 0.95rem;" class="modern-input">
-          </div>
-          <div>
-            <label style="font-size: 0.85rem;">Teléfono</label>
-            <input type="tel" id="m-telefono" required placeholder="Ej: 2478..." style="padding: 0.7rem; font-size: 0.95rem;" class="modern-input">
-          </div>
-          <div>
-            <label style="font-size: 0.85rem;">Servicio</label>
-            <select id="m-servicio" style="padding: 0.7rem; font-size: 0.95rem;" class="modern-input">
-              <option value="Corte Degradado">Corte Degradado (30 min)</option>
-              <option value="Corte + Barba">Corte + Barba (30 min)</option>
-              <option value="Corte y Diseño">Corte y Diseño (30 min)</option>
-              <option value="Perfilado de Barba">Perfilado de Barba (30 min)</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size: 0.85rem;">Fecha</label>
-            <input type="date" id="m-fecha" required style="padding: 0.7rem; font-size: 0.95rem;" class="modern-input">
-          </div>
-          <div>
-            <label style="font-size: 0.85rem;">Hora</label>
-            <select id="m-hora" style="padding: 0.7rem; font-size: 0.95rem;" class="modern-input">
-              <option value="10:00">10:00</option>
-              <option value="10:30">10:30</option>
-              <option value="11:00">11:00</option>
-              <option value="11:30">11:30</option>
-              <option value="12:00">12:00</option>
-              <option value="12:30">12:30</option>
-              <option value="16:30">16:30</option>
-              <option value="17:00">17:00</option>
-              <option value="17:30">17:30</option>
-              <option value="18:00">18:00</option>
-              <option value="18:30">18:30</option>
-              <option value="19:00">19:00</option>
-              <option value="19:30">19:30</option>
-            </select>
-          </div>
-          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 0.8rem; margin-top: 0.5rem;">
-            <button type="button" onclick="toggleFormularioManual()" class="filter-btn">Cancelar</button>
-            <button type="submit" class="filter-btn" style="background: var(--gold); color: #0a0a0a; font-weight: 600;">Guardar Turno</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Tabla de Turnos Moderna -->
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha y Hora</th>
-              <th>Cliente</th>
-              <th>Teléfono</th>
-              <th>Servicio</th>
-              <th>Estado</th>
-              <th style="text-align: center;">Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-turnos">
-            <tr>
-              <td colspan="6" style="padding: 3rem; text-align: center; color: var(--mut);">Cargando reservas...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <section id="agenda-container" class="agenda-container" aria-label="Listado de turnos">
+        <div class="agenda-empty">
+          <strong>Agenda protegida</strong>
+          <span>Iniciá sesión para cargar las reservas del estudio.</span>
+        </div>
+      </section>
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>&copy; 2026 Cutz Barber - Panel Admin</span>
-      <span><a href="index.html">Ir al sitio principal</a></span>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Cutz Studio · Panel Admin</span>
+      <div class="footer-links">
+        <a href="index.html">Ir al sitio principal</a>
+      </div>
     </div>
   </footer>
 
+  <dialog id="modal-manual" class="admin-modal" aria-labelledby="modal-manual-title">
+    <div class="admin-modal-head">
+      <h2 id="modal-manual-title">Nuevo turno manual</h2>
+      <button type="button" id="btn-close-manual" class="lightbox-btn" aria-label="Cerrar ventana">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <form id="manual-form" class="admin-modal-body" novalidate>
+      <div class="field-group">
+        <label for="m-nombre">Nombre del cliente</label>
+        <input type="text" id="m-nombre" required placeholder="Ej: Carlos Gómez" class="field-input">
+      </div>
+
+      <div class="field-group">
+        <label for="m-telefono">Teléfono / WhatsApp</label>
+        <input type="tel" id="m-telefono" required inputmode="tel" placeholder="Ej: 2478 516972" class="field-input tabular">
+      </div>
+
+      <div class="field-group">
+        <span class="booking-label" id="m-label-servicio" style="margin-bottom: 0.25rem;">Servicio</span>
+        <div class="service-options" role="group" aria-labelledby="m-label-servicio">
+          <button type="button" class="service-option active" data-manual-service="Corte Degradado" aria-pressed="true">Corte Degradado</button>
+          <button type="button" class="service-option" data-manual-service="Corte + Barba" aria-pressed="false">Corte + Barba</button>
+          <button type="button" class="service-option" data-manual-service="Corte y Diseño" aria-pressed="false">Corte y Diseño</button>
+          <button type="button" class="service-option" data-manual-service="Perfilado de Barba" aria-pressed="false">Perfilado de Barba</button>
+        </div>
+        <select id="m-servicio" class="sr-only" aria-label="Servicio">
+          <option value="Corte Degradado" selected>Corte Degradado</option>
+          <option value="Corte + Barba">Corte + Barba</option>
+          <option value="Corte y Diseño">Corte y Diseño</option>
+          <option value="Perfilado de Barba">Perfilado de Barba</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="m-fecha">Fecha</label>
+        <input type="date" id="m-fecha" required class="field-input tabular">
+      </div>
+
+      <div class="field-group">
+        <span class="booking-label" id="m-label-hora" style="margin-bottom: 0.25rem;">Horario disponible</span>
+        <div id="m-grilla-horarios" class="time-slots-grid" role="group" aria-labelledby="m-label-hora"></div>
+        <input type="hidden" id="m-hora" required>
+      </div>
+
+      <div id="manual-feedback" class="booking-feedback" role="alert" hidden style="margin-top: 0;"></div>
+
+      <div class="confirmation-actions">
+        <button type="submit" id="btn-save-manual" class="btn" style="flex: 1;"><span>Guardar turno</span></button>
+        <button type="button" id="btn-cancel-manual" class="btn-secondary"><span>Cancelar</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
   <script>
-    const SUPABASE_URL = 'https://turklfcpoaqzaouzesms.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_23pXoL6f2kdizx2iaJvoeQ_XzSmzaJH';
-    
-    // Verificar disponibilidad del SDK de Supabase
-    if (typeof window.supabase === 'undefined') {
-      console.error('El SDK de Supabase no se cargó correctamente.');
-      alert('Error al conectar con la base de datos. Por favor, recarga la página.');
-    }
+    (function() {
+      const SUPABASE_URL = 'https://turklfcpoaqzaouzesms.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_23pXoL6f2kdizx2iaJvoeQ_XzSmzaJH';
+      const TZ_ARG = 'America/Argentina/Buenos_Aires';
+      const HORARIOS_ADMIN = [
+        '10:00', '10:30', '11:00', '11:30', '12:00', '12:30',
+        '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30'
+      ];
 
-    const supabaseClient = window.supabase 
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) 
-      : null;
+      const supabaseClient = window.supabase
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
-    // Función de seguridad: Escapar caracteres HTML (Protección contra XSS)
-    function escapeHTML(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    let todosLosTurnos = [];
-    let filtroActual = 'todos';
-
-    // Verificar si ya hay una sesión activa de Supabase al cargar la página
-    if (supabaseClient) {
-      supabaseClient.auth.getSession().then(({ data: { session } }) => {
-        if (session) {
-          document.getElementById('login-overlay').style.display = 'none';
-          cargarTurnos();
-        }
-      });
-    }
-
-    // Manejar el formulario de inicio de sesión
-    document.getElementById('login-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const emailInput = document.getElementById('admin-user').value.trim();
-      const passInput = document.getElementById('admin-pass').value.trim();
-      const errorMsg = document.getElementById('login-error');
-
-      if (!supabaseClient) {
-        errorMsg.textContent = 'Error de conexión con la base de datos.';
-        errorMsg.style.display = 'block';
-        return;
+      function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
       }
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: emailInput,
-        password: passInput,
-      });
-
-      if (error || !data.session) {
-        errorMsg.textContent = 'Usuario o contraseña incorrectos.';
-        errorMsg.style.display = 'block';
-        document.getElementById('admin-pass').value = '';
-      } else {
-        document.getElementById('login-overlay').style.display = 'none';
-        errorMsg.style.display = 'none';
-        cargarTurnos();
-      }
-    });
-
-    // Función segura para cerrar sesión
-    window.cerrarSesion = async function() {
-      if (supabaseClient) {
-        await supabaseClient.auth.signOut();
-      }
-      location.reload();
-    }
-
-    function toggleFormularioManual() {
-      const formContainer = document.getElementById('form-manual');
-      formContainer.classList.toggle('open');
-      if(formContainer.classList.contains('open')) {
-        document.getElementById('m-fecha').value = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-      }
-    }
-
-    async function cargarTurnos() {
-      const tbody = document.getElementById('tabla-turnos');
-      if (!tbody) return;
-
-      tbody.innerHTML = '<tr><td colspan="6" style="padding: 3rem; text-align: center; color: var(--mut);">Cargando reservas...</td></tr>';
-
-      if (!supabaseClient) return;
-
-      const { data, error } = await supabaseClient
-        .from('turnos')
-        .select('*')
-        .order('fecha_hora', { ascending: true });
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="6" style="padding: 3rem; text-align: center; color: #ff5555;">Error al cargar los turnos: ${escapeHTML(error.message)}</td></tr>`;
-        return;
+      function getTodayArgStr() {
+        return new Date().toLocaleDateString('en-CA', { timeZone: TZ_ARG });
       }
 
-      todosLosTurnos = data || [];
-      actualizarEstadisticasYTabla();
-    }
+      function addDaysToYmd(ymd, days) {
+        const parts = ymd.split('-').map(Number);
+        const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days, 12, 0, 0));
+        return dt.toISOString().slice(0, 10);
+      }
 
-    function filtrarTurnos(filtro, btnElement) {
-      filtroActual = filtro;
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        if(b.parentElement.classList.contains('filter-btns')) {
-          b.classList.remove('active');
-        }
-      });
-      if(btnElement) btnElement.classList.add('active');
-      actualizarEstadisticasYTabla();
-    }
-
-    function actualizarEstadisticasYTabla() {
-      const hoyArgStr = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-      
-      let total = 0;
-      let hoyCount = 0;
-      let futurosCount = 0;
-
-      const turnosProcesados = todosLosTurnos.map(t => {
-        const fechaObj = new Date(t.fecha_hora);
-        const fechaStr = fechaObj.toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-        
-        const fechaFormateada = fechaObj.toLocaleDateString('es-AR', {
-          timeZone: 'America/Argentina/Buenos_Aires',
-          weekday: 'short',
+      function formatDayHeading(ymd, todayYmd) {
+        const tomorrowYmd = addDaysToYmd(todayYmd, 1);
+        const parts = ymd.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+        const label = dt.toLocaleDateString('es-AR', {
+          weekday: 'long',
           day: 'numeric',
-          month: 'short'
+          month: 'long'
         });
+        const cleanLabel = label.charAt(0).toUpperCase() + label.slice(1);
+        if (ymd === todayYmd) return 'Hoy · ' + cleanLabel;
+        if (ymd === tomorrowYmd) return 'Mañana · ' + cleanLabel;
+        return cleanLabel;
+      }
 
-        const horaFormateada = fechaObj.toLocaleTimeString('es-AR', {
-          timeZone: 'America/Argentina/Buenos_Aires',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
+      let todosLosTurnos = [];
+      let filtroActual = 'hoy';
+      let searchQuery = '';
+      let toastTimer = null;
+
+      const loginOverlay = document.getElementById('login-overlay');
+      const loginForm = document.getElementById('login-form');
+      const loginError = document.getElementById('login-error');
+      const loginSubmitBtn = document.getElementById('btn-login-submit');
+      const agendaContainer = document.getElementById('agenda-container');
+      const nextTurnoWrap = document.getElementById('next-turno-wrap');
+      const searchInput = document.getElementById('admin-search');
+      const clearSearchBtn = document.getElementById('btn-clear-search');
+      const refreshBtn = document.getElementById('btn-refresh');
+      const segmentedTabs = document.getElementById('segmented-tabs');
+      const segmentedIndicator = document.getElementById('segmented-indicator');
+      const modalManual = document.getElementById('modal-manual');
+      const manualForm = document.getElementById('manual-form');
+      const manualDateInput = document.getElementById('m-fecha');
+      const manualHourInput = document.getElementById('m-hora');
+      const manualSlotsGrid = document.getElementById('m-grilla-horarios');
+      const manualServiceSelect = document.getElementById('m-servicio');
+      const manualFeedback = document.getElementById('manual-feedback');
+      const toastEl = document.getElementById('admin-toast');
+
+      function showToast(message, isError) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.toggle('is-error', Boolean(isError));
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      function positionTabIndicator() {
+        if (!segmentedTabs || !segmentedIndicator) return;
+        const activeBtn = segmentedTabs.querySelector('.filter-btn.active');
+        if (!activeBtn) return;
+        const offsetLeft = activeBtn.offsetLeft - 4;
+        segmentedIndicator.style.width = activeBtn.offsetWidth + 'px';
+        segmentedIndicator.style.transform = 'translateX(' + offsetLeft + 'px)';
+      }
+
+      window.addEventListener('resize', positionTabIndicator);
+
+      /* Sesión inicial */
+      if (supabaseClient) {
+        supabaseClient.auth.getSession().then(function(res) {
+          if (res.data && res.data.session) {
+            loginOverlay.hidden = true;
+            cargarTurnos();
+          }
         });
+      }
 
-        if (t.estado === 'confirmado' || t.estado === 'pendiente') {
-          total++;
+      if (loginForm) {
+        loginForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const emailInput = document.getElementById('admin-user').value.trim();
+          const passInput = document.getElementById('admin-pass').value.trim();
+          loginError.hidden = true;
+
+          if (!supabaseClient) {
+            loginError.textContent = 'Error de conexión con la base de datos.';
+            loginError.hidden = false;
+            return;
+          }
+
+          const btnSpan = loginSubmitBtn.querySelector('span');
+          loginSubmitBtn.disabled = true;
+          if (btnSpan) btnSpan.textContent = 'Ingresando...';
+
+          try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+              email: emailInput,
+              password: passInput
+            });
+
+            if (error || !data.session) {
+              loginError.textContent = 'Usuario o contraseña incorrectos.';
+              loginError.hidden = false;
+              document.getElementById('admin-pass').value = '';
+            } else {
+              loginOverlay.hidden = true;
+              cargarTurnos();
+            }
+          } finally {
+            loginSubmitBtn.disabled = false;
+            if (btnSpan) btnSpan.textContent = 'Ingresar';
+          }
+        });
+      }
+
+      document.getElementById('btn-logout').addEventListener('click', async function() {
+        if (supabaseClient) {
+          await supabaseClient.auth.signOut();
+        }
+        location.reload();
+      });
+
+      /* Filtros y búsqueda */
+      document.querySelectorAll('#segmented-tabs .filter-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          filtroActual = btn.dataset.filter;
+          document.querySelectorAll('#segmented-tabs .filter-btn').forEach(function(b) {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          positionTabIndicator();
+          renderAgenda();
+        });
+      });
+
+      searchInput.addEventListener('input', function() {
+        searchQuery = this.value.trim().toLowerCase();
+        clearSearchBtn.hidden = searchQuery.length === 0;
+        renderAgenda();
+      });
+
+      clearSearchBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.hidden = true;
+        renderAgenda();
+        searchInput.focus();
+      });
+
+      refreshBtn.addEventListener('click', function() {
+        refreshBtn.classList.remove('is-spinning');
+        void refreshBtn.offsetWidth;
+        refreshBtn.classList.add('is-spinning');
+        cargarTurnos(true);
+      });
+
+      async function cargarTurnos(notify) {
+        if (!agendaContainer) return;
+        agendaContainer.innerHTML = '<div class="agenda-empty"><strong>Cargando agenda...</strong><span>Consultando reservas actualizadas.</span></div>';
+
+        if (!supabaseClient) return;
+
+        const { data, error } = await supabaseClient
+          .from('turnos')
+          .select('*')
+          .order('fecha_hora', { ascending: true });
+
+        if (error) {
+          agendaContainer.innerHTML = '<div class="agenda-empty" style="border-color: rgba(224, 90, 90, 0.35);"><strong>No se pudo cargar la agenda</strong><span>' + escapeHTML(error.message) + '</span></div>';
+          return;
+        }
+
+        todosLosTurnos = data || [];
+        renderAgenda();
+        if (notify) showToast('Agenda actualizada.');
+      }
+
+      function renderAgenda() {
+        const hoyArgStr = getTodayArgStr();
+        const nowIsoMs = Date.now();
+
+        let totalActivos = 0;
+        let hoyCount = 0;
+        let futurosCount = 0;
+
+        const activos = [];
+
+        todosLosTurnos.forEach(function(t) {
+          if (t.estado !== 'confirmado' && t.estado !== 'pendiente') return;
+          const fechaObj = new Date(t.fecha_hora);
+          const fechaStr = fechaObj.toLocaleDateString('en-CA', { timeZone: TZ_ARG });
+          const horaFormateada = fechaObj.toLocaleTimeString('es-AR', {
+            timeZone: TZ_ARG,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+
+          totalActivos++;
           if (fechaStr === hoyArgStr) hoyCount++;
           if (fechaStr > hoyArgStr) futurosCount++;
+
+          activos.push(Object.assign({}, t, {
+            fechaStr: fechaStr,
+            horaFormateada: horaFormateada,
+            timestampMs: fechaObj.getTime()
+          }));
+        });
+
+        document.getElementById('stat-hoy').textContent = hoyCount;
+        document.getElementById('stat-futuros').textContent = futurosCount;
+        document.getElementById('stat-total').textContent = totalActivos;
+        document.getElementById('count-hoy').textContent = hoyCount;
+        document.getElementById('count-futuros').textContent = futurosCount;
+        document.getElementById('count-todos').textContent = totalActivos;
+        requestAnimationFrame(positionTabIndicator);
+
+        const waIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>';
+
+        /* Próximo turno spotlight */
+        const proximo = activos.find(function(t) {
+          return t.fechaStr >= hoyArgStr && t.timestampMs >= (nowIsoMs - 15 * 60000);
+        });
+
+        if (proximo && nextTurnoWrap) {
+          const telClean = String(proximo.telefono || '').replace(/\D/g, '');
+          const msgNext = encodeURIComponent('Hola ' + (proximo.nombre || '') + ', te recordamos tu turno hoy a las ' + proximo.horaFormateada + ' hs en Cutz Studio.');
+          nextTurnoWrap.innerHTML =
+            '<div class="next-turno-card">' +
+              '<div class="next-turno-info">' +
+                '<span class="next-turno-kicker">Próximo turno</span>' +
+                '<div class="next-turno-main"><strong class="tabular">' + escapeHTML(proximo.horaFormateada) + ' hs</strong>' + escapeHTML(proximo.nombre) + '</div>' +
+                '<span class="next-turno-sub">' + escapeHTML(proximo.servicio) + ' · ' + escapeHTML(formatDayHeading(proximo.fechaStr, hoyArgStr)) + '</span>' +
+              '</div>' +
+              '<a href="https://wa.me/549' + escapeHTML(telClean) + '?text=' + msgNext + '" target="_blank" rel="noopener" class="btn-card-wa">' + waIcon + '<span>WhatsApp</span></a>' +
+            '</div>';
+          nextTurnoWrap.hidden = false;
+        } else if (nextTurnoWrap) {
+          nextTurnoWrap.hidden = true;
+          nextTurnoWrap.innerHTML = '';
         }
 
-        return { ...t, fechaStr, fechaFormateada, horaFormateada };
-      });
+        /* Filtrado por tab y búsqueda */
+        const filtrados = activos.filter(function(t) {
+          if (filtroActual === 'hoy' && t.fechaStr !== hoyArgStr) return false;
+          if (filtroActual === 'futuros' && t.fechaStr <= hoyArgStr) return false;
+          if (searchQuery) {
+            const haystack = (t.nombre + ' ' + t.telefono + ' ' + t.servicio).toLowerCase();
+            if (!haystack.includes(searchQuery)) return false;
+          }
+          return true;
+        });
 
-      // Actualizar tarjetas de estadísticas
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-hoy').textContent = hoyCount;
-      document.getElementById('stat-futuros').textContent = futurosCount;
-
-      // Filtrar según el botón seleccionado
-      const turnosFiltrados = turnosProcesados.filter(t => {
-        if (t.estado !== 'confirmado' && t.estado !== 'pendiente') return false;
-        if (filtroActual === 'hoy') return t.fechaStr === hoyArgStr;
-        if (filtroActual === 'futuros') return t.fechaStr > hoyArgStr;
-        return true; // 'todos'
-      });
-
-      const tbody = document.getElementById('tabla-turnos');
-      if (turnosFiltrados.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding: 3rem; text-align: center; color: var(--mut);">No hay reservas registradas para este filtro.</td></tr>';
-        return;
-      }
-
-      let html = '';
-      turnosFiltrados.forEach(t => {
-        const telLimpio = escapeHTML(t.telefono).replace(/\D/g, '');
-        const nombreEscapado = escapeHTML(t.nombre);
-        const telefonoEscapado = escapeHTML(t.telefono);
-        const servicioEscapado = escapeHTML(t.servicio);
-        const estadoEscapado = escapeHTML(t.estado);
-
-        const msgWa = encodeURIComponent(`Hola ${nombreEscapado}, te escribimos de Cutz Studio para recordarte tu turno agendado.`);
-
-        html += `
-          <tr>
-            <td>
-              <div class="datetime-badge">
-                <span class="datetime-date">${t.fechaFormateada}</span>
-                <span class="datetime-time">${t.horaFormateada} hs</span>
-              </div>
-            </td>
-            <td><strong>${nombreEscapado}</strong></td>
-            <td>${telefonoEscapado}</td>
-            <td>${servicioEscapado}</td>
-            <td><span class="badge">${estadoEscapado}</span></td>
-            <td style="text-align: center;">
-              <a href="https://wa.me/549${telLimpio}?text=${msgWa}" target="_blank" class="btn-wa-action" title="Contactar por WhatsApp">💬 WhatsApp</a>
-              <button onclick="eliminarTurno('${t.id}')" class="btn-delete-action" title="Eliminar Turno">🗑️ Eliminar</button>
-            </td>
-          </tr>
-        `;
-      });
-
-      tbody.innerHTML = html;
-    }
-
-    document.getElementById('manual-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('m-nombre').value.trim();
-      const telefono = document.getElementById('m-telefono').value.trim();
-      const servicio = document.getElementById('m-servicio').value;
-      const fecha = document.getElementById('m-fecha').value;
-      const hora = document.getElementById('m-hora').value;
-
-      const [anio, mes, dia] = fecha.split('-').map(Number);
-      const [h, m] = hora.split(':').map(Number);
-      const fechaLocalObj = new Date(anio, mes - 1, dia, h, m, 0);
-      const isoString = fechaLocalObj.toISOString();
-
-      const yaOcupado = todosLosTurnos.some(t => {
-        const dateObj = new Date(t.fecha_hora);
-        const dStr = dateObj.toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-        const hStr = dateObj.toLocaleTimeString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hour12: false });
-        return dStr === fecha && hStr === hora && (t.estado === 'confirmado' || t.estado === 'pendiente');
-      });
-
-      if (yaOcupado) {
-        alert(`❌ Atención: El horario de las ${hora} hs para el día ${fecha} ya se encuentra ocupado. Seleccioná otro bloque.`);
-        return;
-      }
-
-      const { error } = await supabaseClient
-        .from('turnos')
-        .insert([{
-          nombre: nombre,
-          telefono: telefono,
-          servicio: servicio,
-          fecha_hora: isoString,
-          estado: 'confirmado'
-        }]);
-
-      if (error) {
-        alert('Error al guardar el turno manual: ' + error.message);
-      } else {
-        alert('¡Turno manual registrado con éxito!');
-        document.getElementById('manual-form').reset();
-        toggleFormularioManual();
-        cargarTurnos();
-      }
-    });
-
-    window.eliminarTurno = async function(id) {
-      if (confirm('¿Estás seguro de que deseas eliminar este turno permanentemente?')) {
-        const { error } = await supabaseClient.from('turnos').delete().eq('id', id);
-        if (error) {
-          alert('No se pudo eliminar: ' + error.message);
-        } else {
-          cargarTurnos();
+        if (filtrados.length === 0) {
+          const emptyMsg = searchQuery
+            ? 'No encontramos turnos que coincidan con "' + escapeHTML(searchQuery) + '".'
+            : (filtroActual === 'hoy' ? 'No tenés turnos agendados para hoy.' : 'No hay turnos registrados en esta vista.');
+          agendaContainer.innerHTML =
+            '<div class="agenda-empty">' +
+              '<strong>Sin turnos</strong>' +
+              '<span>' + emptyMsg + '</span>' +
+            '</div>';
+          return;
         }
+
+        /* Agrupación por día */
+        const groupsMap = new Map();
+        filtrados.forEach(function(t) {
+          if (!groupsMap.has(t.fechaStr)) groupsMap.set(t.fechaStr, []);
+          groupsMap.get(t.fechaStr).push(t);
+        });
+
+        const phoneIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+        const trashIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+
+        let html = '';
+        groupsMap.forEach(function(items, dateYmd) {
+          const dayTitle = formatDayHeading(dateYmd, hoyArgStr);
+          const countLabel = items.length === 1 ? '1 turno' : items.length + ' turnos';
+
+          html += '<section class="agenda-day-group">' +
+            '<div class="agenda-day-header">' +
+              '<h2 class="agenda-day-title">' + escapeHTML(dayTitle) + '</h2>' +
+              '<span class="agenda-day-count">' + countLabel + '</span>' +
+            '</div>' +
+            '<div class="turnos-grid">';
+
+          items.forEach(function(t) {
+            const telClean = String(t.telefono || '').replace(/\D/g, '');
+            const msgWa = encodeURIComponent(
+              'Hola ' + (t.nombre || '') + ', te recordamos tu turno en Cutz Studio el ' +
+              formatDayHeading(t.fechaStr, hoyArgStr) + ' a las ' + t.horaFormateada + ' hs (' + (t.servicio || '') + ').'
+            );
+
+            html += '<article class="turno-card" data-turno-id="' + escapeHTML(t.id) + '">' +
+              '<div class="turno-card-top">' +
+                '<span class="turno-time">' + escapeHTML(t.horaFormateada) + ' hs</span>' +
+                '<span class="status-badge"><span class="status-dot" aria-hidden="true"></span>' + escapeHTML(t.estado) + '</span>' +
+              '</div>' +
+              '<div class="turno-card-body">' +
+                '<div class="turno-client">' + escapeHTML(t.nombre) + '</div>' +
+                '<div class="turno-meta">' +
+                  '<span class="turno-service-chip">' + escapeHTML(t.servicio) + '</span>' +
+                  '<a class="turno-phone" href="tel:' + escapeHTML(telClean) + '">' + escapeHTML(t.telefono) + '</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="turno-card-actions">' +
+                '<a href="https://wa.me/549' + escapeHTML(telClean) + '?text=' + msgWa + '" target="_blank" rel="noopener" class="btn-card-wa">' + waIcon + '<span>WhatsApp</span></a>' +
+                '<a href="tel:' + escapeHTML(telClean) + '" class="btn-card-call">' + phoneIcon + '<span>Llamar</span></a>' +
+                '<button type="button" class="btn-card-del" data-action="ask-delete" data-id="' + escapeHTML(t.id) + '" aria-label="Eliminar turno">' + trashIcon + '</button>' +
+              '</div>' +
+            '</article>';
+          });
+
+          html += '</div></section>';
+        });
+
+        agendaContainer.innerHTML = html;
       }
-    }
-    cargarTurnos();
+
+      /* Confirmación inline de eliminación (sin confirm() nativo) */
+      agendaContainer.addEventListener('click', async function(e) {
+        const askBtn = e.target.closest('[data-action="ask-delete"]');
+        if (askBtn) {
+          const card = askBtn.closest('.turno-card');
+          const id = askBtn.dataset.id;
+          const actionsEl = card ? card.querySelector('.turno-card-actions') : null;
+          if (!actionsEl) return;
+
+          actionsEl.dataset.prevHtml = actionsEl.innerHTML;
+          actionsEl.className = 'turno-confirm-bar';
+          actionsEl.innerHTML =
+            '<span class="turno-confirm-text">¿Eliminar turno?</span>' +
+            '<div class="turno-confirm-btns">' +
+              '<button type="button" class="btn-confirm-yes" data-action="confirm-delete" data-id="' + escapeHTML(id) + '">Sí, eliminar</button>' +
+              '<button type="button" class="btn-confirm-no" data-action="cancel-delete">Cancelar</button>' +
+            '</div>';
+          return;
+        }
+
+        const cancelBtn = e.target.closest('[data-action="cancel-delete"]');
+        if (cancelBtn) {
+          const bar = cancelBtn.closest('.turno-confirm-bar');
+          if (bar && bar.dataset.prevHtml) {
+            bar.className = 'turno-card-actions';
+            bar.innerHTML = bar.dataset.prevHtml;
+          }
+          return;
+        }
+
+        const confirmBtn = e.target.closest('[data-action="confirm-delete"]');
+        if (confirmBtn) {
+          const id = confirmBtn.dataset.id;
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = 'Eliminando...';
+
+          if (supabaseClient) {
+            const { error } = await supabaseClient.from('turnos').delete().eq('id', id);
+            if (error) {
+              showToast('No se pudo eliminar: ' + error.message, true);
+              confirmBtn.disabled = false;
+              confirmBtn.textContent = 'Sí, eliminar';
+              return;
+            }
+          }
+          todosLosTurnos = todosLosTurnos.filter(function(t) { return String(t.id) !== String(id); });
+          renderAgenda();
+          showToast('Turno eliminado de la agenda.');
+        }
+      });
+
+      /* Modal de nuevo turno manual */
+      function renderManualSlots(fechaYmd) {
+        if (!manualSlotsGrid) return;
+        manualHourInput.value = '';
+
+        const ocupados = todosLosTurnos
+          .filter(function(t) { return t.estado === 'confirmado' || t.estado === 'pendiente'; })
+          .filter(function(t) {
+            const dt = new Date(t.fecha_hora);
+            return dt.toLocaleDateString('en-CA', { timeZone: TZ_ARG }) === fechaYmd;
+          })
+          .map(function(t) {
+            return new Date(t.fecha_hora).toLocaleTimeString('es-AR', {
+              timeZone: TZ_ARG,
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            });
+          });
+
+        manualSlotsGrid.innerHTML = '';
+        HORARIOS_ADMIN.forEach(function(hora) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'time-slot-btn';
+          btn.textContent = hora;
+          if (ocupados.includes(hora)) {
+            btn.disabled = true;
+            btn.title = 'Horario ocupado';
+          } else {
+            btn.addEventListener('click', function() {
+              manualSlotsGrid.querySelectorAll('.time-slot-btn').forEach(function(b) {
+                b.classList.remove('selected');
+              });
+              btn.classList.add('selected');
+              manualHourInput.value = hora;
+              manualFeedback.hidden = true;
+            });
+          }
+          manualSlotsGrid.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('[data-manual-service]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const val = btn.dataset.manualService;
+          manualServiceSelect.value = val;
+          document.querySelectorAll('[data-manual-service]').forEach(function(b) {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+
+      document.getElementById('btn-open-manual').addEventListener('click', function() {
+        const hoy = getTodayArgStr();
+        manualForm.reset();
+        manualFeedback.hidden = true;
+        manualDateInput.value = hoy;
+        document.querySelectorAll('[data-manual-service]').forEach(function(b) {
+          const active = b.dataset.manualService === 'Corte Degradado';
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        manualServiceSelect.value = 'Corte Degradado';
+        renderManualSlots(hoy);
+        if (typeof modalManual.showModal === 'function') {
+          modalManual.showModal();
+        }
+      });
+
+      manualDateInput.addEventListener('change', function() {
+        renderManualSlots(this.value);
+      });
+
+      document.getElementById('btn-close-manual').addEventListener('click', function() { modalManual.close(); });
+      document.getElementById('btn-cancel-manual').addEventListener('click', function() { modalManual.close(); });
+      modalManual.addEventListener('click', function(e) {
+        if (e.target === modalManual) modalManual.close();
+      });
+
+      manualForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        manualFeedback.hidden = true;
+
+        const nombreRaw = document.getElementById('m-nombre').value.trim();
+        const telRaw = document.getElementById('m-telefono').value.trim();
+        const servicio = manualServiceSelect.value;
+        const fecha = manualDateInput.value;
+        const hora = manualHourInput.value;
+
+        if (!nombreRaw) {
+          manualFeedback.textContent = 'Ingresá el nombre del cliente.';
+          manualFeedback.hidden = false;
+          return;
+        }
+        if (!telRaw) {
+          manualFeedback.textContent = 'Ingresá un teléfono de contacto.';
+          manualFeedback.hidden = false;
+          return;
+        }
+        if (!fecha || !hora) {
+          manualFeedback.textContent = 'Seleccioná una fecha y un horario disponible.';
+          manualFeedback.hidden = false;
+          return;
+        }
+
+        const saveBtn = document.getElementById('btn-save-manual');
+        const saveSpan = saveBtn.querySelector('span');
+        saveBtn.disabled = true;
+        if (saveSpan) saveSpan.textContent = 'Guardando...';
+
+        try {
+          const isoString = new Date(fecha + 'T' + hora + ':00-03:00').toISOString();
+          const { error } = await supabaseClient
+            .from('turnos')
+            .insert([{
+              nombre: escapeHTML(nombreRaw),
+              telefono: escapeHTML(telRaw),
+              servicio: servicio,
+              fecha_hora: isoString,
+              estado: 'confirmado'
+            }]);
+
+          if (error) {
+            manualFeedback.textContent = 'No se pudo guardar: ' + error.message;
+            manualFeedback.hidden = false;
+            return;
+          }
+
+          modalManual.close();
+          showToast('Turno guardado para ' + nombreRaw + ' (' + hora + ' hs).');
+          await cargarTurnos();
+        } finally {
+          saveBtn.disabled = false;
+          if (saveSpan) saveSpan.textContent = 'Guardar turno';
+        }
+      });
+
+      window.cargarTurnos = cargarTurnos;
+      window.addEventListener('load', positionTabIndicator);
+    })();
   </script>
 </body>
 </html>

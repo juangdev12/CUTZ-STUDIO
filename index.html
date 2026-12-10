@@ -1,145 +1,267 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- SDK de Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
-  <title>Cutz Barber Studio | Barbería en Arrecifes</title>
-  <meta name="description" content="Estudio de barbería en Arrecifes especializado en cortes degradados, barba y diseños. Reserva tu turno online de forma rápida y sencilla.">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <title>Cutz Studio | Barbería y Peluquería en Arrecifes</title>
+  <meta name="description" content="Barbería y peluquería unisex en Arrecifes. Cortes degradados, barba y diseños Freestyle con reserva online en bloques de 30 minutos.">
+  <link rel="icon" type="image/png" href="images/logo-5.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,600;1,6..96,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <header class="site-header" id="site-header">
     <div class="wrap header-container">
-      <!-- Logotipo -->
-      <a href="index.html" class="logo-link" aria-label="Inicio Cutz Barber Studio">
-        <img src="images/logo-5.png" alt="Cutz Studio" class="header-logo">
+      <a href="index.html" class="logo-link" aria-label="Cutz Studio Inicio">
+        <img src="images/logo-5.png" alt="" class="header-logo" width="34" height="42">
+        <span class="logo-wordmark">Cutz <span>Studio</span></span>
       </a>
 
-      <!-- Acciones a la derecha (Botón reservar + Menú hamburguesa) -->
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#estudio">El estudio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
       <div class="header-actions">
-        <a href="#reservas" class="btn header-btn">Reservar</a>
-        <button id="bg" class="menu-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <a href="#reservas" class="btn btn-sm"><span>Reservar</span></a>
+        <button id="bg" type="button" class="menu-toggle-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <nav class="menu" id="menu" aria-label="Principal">
+  <nav class="menu" id="menu" aria-label="Menú móvil" aria-hidden="true">
     <a href="#estudio">El estudio</a>
     <a href="#servicios">Servicios</a>
     <a href="#trabajos">Trabajos</a>
     <a href="#horarios">Horarios</a>
-    <a href="#reservas">Reservas</a>
+    <a href="#reservas">Reservar turno</a>
+    <a href="#ubicacion">Ubicación</a>
   </nav>
 
-  <main>
-    <!-- Sección Hero -->
+  <main id="contenido">
     <section class="hero-section">
-      <div class="wrap hero-container">
-        <!-- Nombre principal grande con salto de línea obligatorio para Cutz / Studio -->
-        <h1 class="hero-brand-title">Cutz<br><em>Studio</em></h1>
-        
-        <!-- Subtítulos y descripción -->
-        <p class="hero-subtitle">Peluquería y Barbería en Arrecifes.</p>
-        <p class="hero-desc">Cortes degradados, barba y diseños con precisión profesional.</p>
+      <div class="wrap">
+        <div class="hero-copy">
+          <div class="studio-status-line">
+            <span class="studio-status-dot" aria-hidden="true"></span>
+            <span>Arrecifes, Buenos Aires · Lun a Sáb</span>
+          </div>
 
-        <!-- Botón de Reserva -->
-        <div class="hero-action">
-          <a href="#reservas" class="btn-gold-premium">RESERVAR TURNO</a>
+          <h1 class="hero-title">
+            <span class="hero-title-mask"><span class="hero-title-line" style="--line-delay: 0ms;">Cutz</span></span>
+            <span class="hero-title-mask"><span class="hero-title-line" style="--line-delay: 65ms;"><em>Studio</em></span></span>
+          </h1>
+
+          <p class="hero-lead">Barbería y peluquería unisex en Arrecifes. Cortes degradados, perfilado de barba y diseños Freestyle con terminación precisa.</p>
+
+          <div class="hero-actions" id="hero-actions">
+            <a href="#reservas" class="btn"><span>Reservar turno</span></a>
+            <a href="#trabajos" class="btn-secondary"><span>Ver trabajos</span></a>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-label">Dirección</span>
+              <span class="hero-fact-value">Urquiza 398, Arrecifes</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Turnos</span>
+              <span class="hero-fact-value tabular">Bloques de 30 min</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Atención</span>
+              <span class="hero-fact-value">Con turno u orden de llegada</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- El Estudio / Sobre mí -->
-    <section class="alt" id="estudio">
-      <div class="wrap">
-        <div class="center" style="margin-bottom: 3rem;">
-          <div class="eyebrow">El estudio y trayectoria</div>
-          <h2 class="m">Más de <em>6 años</em> de oficio y precisión</h2>
-        </div>
-        <div class="estudio-grid">
-          <div class="r">
-            <h3 style="font-size: 1.8rem; font-weight: 300; color: var(--tx); margin-bottom: 1rem;">Sobre mí</h3>
-            <p>Llevo más de seis años dedicados de lleno al rubro, perfeccionando técnicas en degradados, barbas y diseños Freestyle. Mi objetivo es uno solo: que te vayas con exactamente el estilo que viniste a buscar.</p>
-            <p>Trabajamos con reserva de turnos y orden de llegada tanto para hombres como para mujeres, niños y niñas, dándole a cada corte el tiempo, la dedicación y el detalle que se merece en un ambiente exclusivo.</p>
+    <section class="section section-alt" id="estudio">
+      <div class="wrap studio-grid">
+        <div class="studio-copy">
+          <h2>Más de seis años de oficio en Arrecifes</h2>
+          <div class="prose-stack">
+            <p>Llevamos más de seis años dedicados de lleno a la barbería, perfeccionando degradados limpios, arreglos de barba y diseños Freestyle para que te vayas con exactamente el corte que viniste a buscar.</p>
+            <p>Atendemos a hombres, mujeres, niños y niñas por turno online o por orden de llegada, dedicándole a cada silla el tiempo y la precisión que el trabajo pide.</p>
           </div>
-          <div class="estudio-stats r">
-            <div class="card" style="margin: 0; text-align: center;">
-              <strong>+<span data-to="6">6</span></strong>
-              <span>Años de experiencia</span>
+          <div class="studio-ledger">
+            <div class="studio-stat">
+              <strong class="tabular">+6 años</strong>
+              <span>De trayectoria en el rubro</span>
             </div>
-            <div class="card" style="margin: 0; text-align: center;">
-              <strong data-to="4">4</strong>
-              <span>Servicios principales</span>
-            </div>
-            <div class="card" style="margin: 0; text-align: center;">
+            <div class="studio-stat">
               <strong>Unisex</strong>
-              <span>Atención personalizada</span>
+              <span>Hombres, mujeres y niños</span>
+            </div>
+            <div class="studio-stat">
+              <strong class="tabular">30 min</strong>
+              <span>Por bloque reservado</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Servicios -->
-    <section id="servicios">
-      <div class="wrap">
-        <div class="eyebrow">Servicios</div>
-        <h2 class="m">Carta de servicios</h2>
-        <p class="r">Cuatro servicios y un mismo estándar de terminación, para hombre y mujer.</p>
-        <div class="note r">Los valores se confirman al reservar: escribinos y te pasamos el precio.</div>
-        <a class="btn r" href="#reservas">Reservar turno</a>
-        <div class="svc">
-          <div class="row"><b>01</b><div><h3>Corte</h3><p>Degradados, clásicos o cortes de tendencia. Lo definimos juntos según tu tipo de pelo y el estilo que buscás.</p><a data-v="Corte" href="#">Consultar valor <span> </span></a></div></div>
-          <div class="row"><b>02</b><div><h3>Corte con barba</h3><p>El servicio completo: corte y barba trabajados en conjunto para un resultado prolijo y equilibrado.</p><a data-v="Corte con barba" href="#">Consultar valor <span> </span></a></div></div>
-          <div class="row"><b>03</b><div><h3>Barba</h3><p>Perfilado y arreglo de barba con contornos limpios y bien definidos.</p><a data-v="Barba" href="#">Consultar valor <span> </span></a></div></div>
-          <div class="row"><b>04</b><div><h3>Diseños</h3><p>Líneas y figuras rasuradas a medida, desde un detalle sutil en el lateral hasta un diseño completo en la nuca.</p><a data-v="Diseños" href="#">Consultar valor <span> </span></a></div></div>
+        <div class="studio-photo" data-reveal="photo">
+          <img src="images/f8.jpeg" alt="Corte degradado realizado en Cutz Studio" width="1200" height="1600" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Sección Trabajos con Carrusel Auto-desplazable y Táctil -->
-    <section id="trabajos">
+    <section class="section" id="servicios">
       <div class="wrap">
-        <div class="eyebrow">Galería</div>
-        <h2 class="m">Nuestros <em>Trabajos</em></h2>
-        <p class="r" style="margin-bottom: 2rem;">Deslizá o dejá que se mueva solo para ver los últimos cortes, degradados y diseños realizados en el estudio.</p>
-        
-        <div class="carrusel-container">
+        <div class="section-head">
+          <h2>Carta de servicios</h2>
+          <p class="section-head-note">Cuatro servicios con un mismo estándar de terminación. Los valores vigentes se confirman al reservar o por WhatsApp.</p>
+        </div>
+
+        <div class="service-ledger">
+          <article class="service-row" data-reveal style="--delay: 0ms;">
+            <h3 class="service-title">Corte Degradado</h3>
+            <p class="service-desc">Degradados, cortes clásicos a tijera o estilos modernos adaptados a tu tipo de pelo.</p>
+            <div class="service-actions">
+              <button type="button" class="service-select-btn" data-select-service="Corte Degradado">
+                <span>Elegir para reservar</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-row" data-reveal style="--delay: 45ms;">
+            <h3 class="service-title">Corte + Barba</h3>
+            <p class="service-desc">Servicio integral de corte y perfilado de barba trabajados en conjunto para un resultado parejo.</p>
+            <div class="service-actions">
+              <button type="button" class="service-select-btn" data-select-service="Corte + Barba">
+                <span>Elegir para reservar</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-row" data-reveal style="--delay: 90ms;">
+            <h3 class="service-title">Perfilado de Barba</h3>
+            <p class="service-desc">Arreglo de barba y bigote con contornos definidos a máquina y navaja.</p>
+            <div class="service-actions">
+              <button type="button" class="service-select-btn" data-select-service="Perfilado de Barba">
+                <span>Elegir para reservar</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-row" data-reveal style="--delay: 135ms;">
+            <h3 class="service-title">Corte y Diseño</h3>
+            <p class="service-desc">Corte completo más líneas o figuras rasuradas a medida en lateral o nuca.</p>
+            <div class="service-actions">
+              <button type="button" class="service-select-btn" data-select-service="Corte y Diseño">
+                <span>Elegir para reservar</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="trabajos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Cortes y diseños</h2>
+          <div class="trabajos-head-actions">
+            <div class="carousel-controls" aria-label="Controles de galería">
+              <button type="button" id="carrusel-prev" class="carousel-nav-btn" aria-label="Deslizar trabajos a la izquierda">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" id="carrusel-next" class="carousel-nav-btn" aria-label="Deslizar trabajos a la derecha">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <a class="gallery-link" href="https://instagram.com/ramingok" target="_blank" rel="noopener">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Ver más en @ramingok</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="carrusel-container" id="carrusel-viewport">
           <div class="carrusel-track" id="autoCarrusel">
             <figure class="carrusel-item">
-              <img src="images/f7.jpeg" alt="Asesoramiento">
+              <button type="button" class="gallery-trigger" data-lightbox-index="0" aria-label="Ampliar foto: Asesoramiento">
+                <img src="images/f7.jpeg" alt="Asesoramiento personalizado en Cutz Studio" width="1200" height="1600" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Asesoramiento</figcaption>
             </figure>
-             <figure class="carrusel-item">
-              <img src="images/f4.jpeg" alt="Diseño Freestyle">
+
+            <figure class="carrusel-item">
+              <button type="button" class="gallery-trigger" data-lightbox-index="1" aria-label="Ampliar foto: Diseño Freestyle">
+                <img src="images/f4.jpeg" alt="Diseño Freestyle rasurado en lateral" width="1200" height="1600" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Diseño Freestyle</figcaption>
             </figure>
+
             <figure class="carrusel-item">
-              <img src="images/f3.jpeg" alt="Corte Degradado/Fade">
+              <button type="button" class="gallery-trigger" data-lightbox-index="2" aria-label="Ampliar foto: Corte Degradado/Fade">
+                <img src="images/f3.jpeg" alt="Corte Degradado y Fade limpio" width="1200" height="1600" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Corte Degradado/Fade</figcaption>
             </figure>
+
             <figure class="carrusel-item">
-              <img src="images/f2.jpeg" alt="Corte Clasico">
+              <button type="button" class="gallery-trigger" data-lightbox-index="3" aria-label="Ampliar foto: Corte Clásico con tijera">
+                <img src="images/f2.jpeg" alt="Corte clásico trabajado con tijera" width="1200" height="1600" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Corte Clásico con tijera</figcaption>
             </figure>
+
             <figure class="carrusel-item">
-              <img src="images/f8.jpeg" alt="Modernos">
+              <button type="button" class="gallery-trigger" data-lightbox-index="4" aria-label="Ampliar foto: Cortes Modernos">
+                <img src="images/f8.jpeg" alt="Cortes modernos de tendencia" width="1200" height="1600" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Cortes Modernos</figcaption>
             </figure>
+
             <figure class="carrusel-item">
-              <img src="images/f1.jpeg" alt="Textura">
+              <button type="button" class="gallery-trigger" data-lightbox-index="5" aria-label="Ampliar foto: Activación de Textura">
+                <img src="images/f1.jpeg" alt="Corte con activación de textura" width="960" height="1280" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Activación de Textura</figcaption>
             </figure>
+
             <figure class="carrusel-item">
-              <img src="images/f5.jpeg" alt="Color">
+              <button type="button" class="gallery-trigger" data-lightbox-index="6" aria-label="Ampliar foto: Corte y Color">
+                <img src="images/f5.jpeg" alt="Corte moderno y trabajo de color" width="1200" height="1600" loading="lazy">
+                <span class="gallery-expand" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </button>
               <figcaption>Corte y Color</figcaption>
             </figure>
           </div>
@@ -147,168 +269,213 @@
       </div>
     </section>
 
-    <!-- Horarios -->
-    <section id="horarios">
-      <div class="wrap two">
-        <div>
-          <div class="eyebrow">Horarios</div>
-          <h2 class="m">Atención con turno u orden de llegada</h2>
-          <p class="r">Trabajamos con reserva de turnos y orden de llegada para dedicarle a cada cliente el tiempo que su corte necesita. Elegí tu día y franja horaria directamente desde el sistema de reservas.</p>
-          <div class="card r">
-            <div><small>Modalidad</small><span>Reserva online en la web u orden de llegada</span></div>
-            <div><small>Disponibilidad</small><span>Franjas de 30 minutos</span></div>
-            <div><small>Atención</small><span>Hombre, Mujer, Niños y Niñas</span></div>
-          </div>
+    <section class="section" id="reservas">
+      <div class="wrap booking-layout">
+        <div class="schedule-info" id="horarios">
+          <h2>Reservá tu turno</h2>
+          <p class="schedule-intro">Elegí servicio, fecha y un bloque disponible de 30 minutos. Tu turno queda registrado al instante en la agenda del estudio.</p>
+
+          <dl class="schedule-list">
+            <div class="schedule-item">
+              <dt>Días</dt>
+              <dd>Lunes a sábado · Domingos cerrado</dd>
+            </div>
+            <div class="schedule-item">
+              <dt>Bloques</dt>
+              <dd class="tabular">Turnos de 30 minutos</dd>
+            </div>
+            <div class="schedule-item">
+              <dt>Modalidad</dt>
+              <dd>Reserva web u orden de llegada en el local</dd>
+            </div>
+            <div class="schedule-item">
+              <dt>Tolerancia</dt>
+              <dd class="tabular">Hasta 10 minutos sobre el horario fijado</dd>
+            </div>
+            <div class="schedule-item">
+              <dt>Atención</dt>
+              <dd>Hombres, mujeres, niños y niñas</dd>
+            </div>
+          </dl>
         </div>
-        <div>
-          <h2 class="m">Cómo reservar</h2>
-          <div class="step"><b>01</b><div><h3>Elegí el servicio</h3><p>Corte, corte con barba, barba o diseño.</p></div></div>
-          <div class="step"><b>02</b><div><h3>Seleccioná el día y hora</h3><p>Escogé una fecha y un bloque disponible de 30 minutos.</p></div></div>
-          <div class="step"><b>03</b><div><h3>Confirmá tu turno</h3><p>Se guardará en el sistema y se abrirá WhatsApp con el detalle.</p></div></div>
-          <div style="margin-top:2.4rem"><a class="btn r" href="#reservas" style="width:100%">Reservar turno</a></div>
+
+        <div class="booking-panel" data-reveal style="--delay: 70ms;">
+          <form id="f" novalidate>
+            <div class="booking-group">
+              <span class="booking-label" id="label-servicio">Servicio</span>
+              <div class="service-options" role="group" aria-labelledby="label-servicio">
+                <button type="button" class="service-option active" data-service="Corte Degradado" aria-pressed="true">Corte Degradado</button>
+                <button type="button" class="service-option" data-service="Corte + Barba" aria-pressed="false">Corte + Barba</button>
+                <button type="button" class="service-option" data-service="Corte y Diseño" aria-pressed="false">Corte y Diseño</button>
+                <button type="button" class="service-option" data-service="Perfilado de Barba" aria-pressed="false">Perfilado de Barba</button>
+              </div>
+              <select id="s" class="sr-only" aria-label="Servicio seleccionado">
+                <option value="Corte Degradado" selected>Corte Degradado</option>
+                <option value="Corte + Barba">Corte + Barba</option>
+                <option value="Corte y Diseño">Corte y Diseño</option>
+                <option value="Perfilado de Barba">Perfilado de Barba</option>
+              </select>
+            </div>
+
+            <div class="booking-group">
+              <label class="booking-label" for="fecha-input">Fecha</label>
+              <div class="date-row">
+                <div class="day-chips">
+                  <button type="button" id="chip-hoy" class="day-chip active">Hoy</button>
+                  <button type="button" id="chip-manana" class="day-chip">Mañana</button>
+                </div>
+                <span id="fecha-legible" class="date-readable tabular"></span>
+              </div>
+              <input type="date" id="fecha-input" class="field-input tabular" required>
+            </div>
+
+            <div class="booking-group">
+              <span class="booking-label" id="label-horarios">Horarios disponibles (30 min)</span>
+              <div id="grilla-horarios" class="time-slots-grid" role="group" aria-labelledby="label-horarios">
+                <p class="slots-status">Cargando horarios...</p>
+              </div>
+              <input type="hidden" id="hora-seleccionada">
+            </div>
+
+            <div class="contact-grid">
+              <div class="field-group">
+                <label for="n">Nombre y apellido</label>
+                <input type="text" id="n" class="field-input" required autocomplete="name" placeholder="Tu nombre">
+              </div>
+              <div class="field-group">
+                <label for="t">Teléfono / WhatsApp</label>
+                <input type="tel" id="t" class="field-input tabular" required inputmode="tel" autocomplete="tel" placeholder="Ej: 2478 516972">
+              </div>
+            </div>
+
+            <div id="booking-feedback" class="booking-feedback" role="alert" aria-live="polite" hidden></div>
+
+            <p class="booking-legal">
+              Al confirmar aceptás los <a href="terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.
+            </p>
+
+            <button type="submit" id="btn-submit-booking" class="btn btn-full">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+              <span>Confirmar y enviar por WhatsApp</span>
+            </button>
+          </form>
+
+          <div id="booking-confirmation" class="booking-confirmation" hidden>
+            <span class="confirmation-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Turno registrado
+            </span>
+            <h3 class="confirmation-title">Tu lugar quedó reservado</h3>
+            <dl class="confirmation-summary">
+              <div><dt>Nombre</dt><dd id="conf-nombre"></dd></div>
+              <div><dt>Servicio</dt><dd id="conf-servicio"></dd></div>
+              <div><dt>Fecha</dt><dd id="conf-fecha" class="tabular"></dd></div>
+              <div><dt>Horario</dt><dd id="conf-hora" class="tabular"></dd></div>
+            </dl>
+            <div class="confirmation-actions">
+              <a id="conf-wa-link" class="btn" href="#" target="_blank" rel="noopener">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+                <span>Enviar detalle por WhatsApp</span>
+              </a>
+              <button type="button" id="conf-nuevo" class="btn-secondary"><span>Reservar otro turno</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección de Reservas Moderna -->
-    <section id="reservas" style="padding: 5.5rem 0;">
-      <div class="wrap">
-        <div class="center" style="margin-bottom: 3rem;">
-          <div class="eyebrow">Agenda tu espacio</div>
-          <h2 class="m">Reserva <em>Online</em></h2>
-          <p class="r" style="color: var(--mut); font-size: 1.05rem;">Elegí el servicio, seleccioná el día y asegurá tu franja de 30 minutos al instante.</p>
+    <section class="section section-alt" id="ubicacion">
+      <div class="wrap visit-band">
+        <div class="visit-copy">
+          <h2>Urquiza 398, Arrecifes</h2>
+          <p class="visit-sub">Provincia de Buenos Aires · Atención con reserva previa u orden de llegada.</p>
+          <div class="visit-meta">
+            <a href="https://wa.me/5492478516972" target="_blank" rel="noopener" class="tabular">
+              <svg class="social-icon social-icon-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+              <span>WhatsApp: +54 9 2478 51-6972</span>
+            </a>
+            <a href="https://instagram.com/ramingok" target="_blank" rel="noopener">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Instagram: @ramingok</span>
+            </a>
+          </div>
+          <div class="visit-actions">
+            <a href="https://maps.app.goo.gl/tycJtFpZexhWJyak8" target="_blank" rel="noopener" class="btn">
+              <span>Abrir en Google Maps</span>
+            </a>
+            <a href="https://wa.me/5492478516972" target="_blank" rel="noopener" class="btn-secondary">
+              <svg class="social-icon social-icon-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+              <span>Escribir por WhatsApp</span>
+            </a>
+          </div>
         </div>
 
-        <form id="f" class="r booking-card">
-          <!-- Paso 1: Servicio -->
-          <div class="booking-step-group">
-            <label><span>01</span> Seleccioná el Servicio</label>
-            <select id="s" class="modern-input">
-              <option value="Corte Degradado">Corte Degradado</option>
-              <option value="Corte + Barba">Corte + Barba</option>
-              <option value="Corte y Diseño">Corte + Diseño</option>
-              <option value="Perfilado de Barba">Perfilado de Barba</option>
-            </select>
+        <div class="visit-map">
+          <div class="map-embed-frame">
+            <iframe
+              src="https://maps.google.com/maps?q=Urquiza+398,+Arrecifes,+Buenos+Aires,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              title="Mapa de ubicación de Cutz Studio en Urquiza 398, Arrecifes"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
           </div>
-
-          <!-- Paso 2: Fecha -->
-          <div class="booking-step-group">
-            <label><span>02</span> Seleccioná el Día</label>
-            <input type="date" id="fecha-input" class="modern-input" required>
-          </div>
-
-          <!-- Paso 3: Horarios Disponibles -->
-          <div class="booking-step-group">
-            <label><span>03</span> Horarios Disponibles (Franjas de 30 min)</label>
-            <div id="grilla-horarios" class="time-slots-grid">
-              <p style="grid-column: span 4; color: var(--mut); font-size: 0.9rem; text-align: center; padding: 1.5rem 0;">Primero selecciona un día para ver los horarios disponibles.</p>
-            </div>
-            <input type="hidden" id="hora-seleccionada" required>
-          </div>
-
-          <!-- Paso 4: Datos Personales -->
-          <div class="booking-step-group" style="border-top: 1px solid var(--line); padding-top: 1.8rem; margin-top: 1.8rem;">
-            <label><span>04</span> Tus Datos de Contacto</label>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
-              <div>
-                <input type="text" id="n" required placeholder="Tu Nombre" class="modern-input" style="margin-bottom: 0;">
-              </div>
-              <div>
-                <input type="tel" id="t" required placeholder="Tu Teléfono / WhatsApp" class="modern-input" style="margin-bottom: 0;">
-              </div>
-            </div>
-          </div>
-
-          <!-- LEYENDA LEGAL (Agregar aquí) -->
-          <p style="font-size: 0.8rem; color: var(--mut); margin-top: 1rem; margin-bottom: 1rem; text-align: center;">
-            Al confirmar la reserva, aceptas nuestros 
-           <a href="terminos.html" target="_blank" style="color: var(--gold); text-decoration: underline;">Términos y Condiciones</a> 
-           y la 
-           <a href="privacidad.html" target="_blank" style="color: var(--gold); text-decoration: underline;">Política de Privacidad</a>.
-          </p>
-
-          <!-- Botón de Confirmación -->
-          <button type="submit" class="btn" style="width: 100%; margin-top: 2rem; justify-content: center; display: flex; align-items: center; gap: 0.6rem;">
-            <span>Confirmar y Enviar por WhatsApp</span>
-          </button>
-        </form>
+        </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Sección de Ubicación -->
-  <section id="ubicacion" style="padding: 5.5rem 0;">
-    <div class="wrap">
-      <div class="center" style="margin-bottom: 3rem;">
-        <div class="eyebrow">Encuéntranos</div>
-        <h2 class="m">Nuestra <em>Ubicación</em></h2>
-        <p class="r" style="color: var(--mut); font-size: 1.05rem;">Pasá por el estudio y viví la experiencia Cutz Barber en Arrecifes.</p>
-      </div>
-
-      <div class="r" style="max-width: 600px; margin: 0 auto;">
-        <div class="map-card-placeholder">
-          <svg viewBox="0 0 24 24" width="48" height="48" fill="var(--gold)" style="margin-bottom: 1rem;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-          <h4 style="font-weight: 400; margin-bottom: 0.5rem; color: var(--tx); font-size: 1.3rem;">Cutz Barber Studio</h4>
-          <p style="color: var(--mut); font-size: 0.95rem; margin-bottom: 1.5rem;">Urquiza 398, Arrecifes, Buenos Aires</p>
-          <a href="https://maps.app.goo.gl/tycJtFpZexhWJyak8" target="_blank" rel="noopener" class="btn" style="font-size: 0.9rem; padding: 0.9rem 1.8rem;">Abrir mapa interactivo</a>
-        </div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Cutz Studio · Arrecifes, Buenos Aires.</span>
+      <div class="footer-links">
+        <a href="terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a>
+        <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>
+        <a href="https://wa.me/5492478516972" target="_blank" rel="noopener">
+          <svg class="social-icon social-icon-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/ramingok" target="_blank" rel="noopener">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
       </div>
     </div>
-  </section>
-
-  <footer>
-  <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-    <span>&copy; 2026 Cutz Barber. Todos los derechos reservados.</span>
-    <div style="display: flex; gap: 1.5rem; font-size: 0.85rem;">
-      <a href="terminos.html" target="_blank" style="color: var(--mut); text-decoration: none;">Términos y Condiciones</a>
-      <a href="privacidad.html" target="_blank" style="color: var(--mut); text-decoration: none;">Política de Privacidad</a>      
-      <a href="https://wa.me/5492478516972" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://instagram.com/ramingok" target="_blank" rel="noopener">Instagram (@ramingok)</a>
-    </div>
-  </div>
   </footer>
 
-  <!-- Botón flotante WhatsApp -->
+  <div class="mobile-dock" id="mobile-dock" aria-label="Acciones rápidas">
+    <a href="#reservas" class="btn"><span>Reservar turno</span></a>
+    <a href="https://wa.me/5492478516972" target="_blank" rel="noopener" class="dock-wa-btn" aria-label="Escribinos por WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+    </a>
+  </div>
+
   <a class="wa" id="wa" href="https://wa.me/5492478516972" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2 .95.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
   </a>
 
+  <dialog id="photo-lightbox" class="lightbox" aria-label="Vista ampliada de trabajo">
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-bar">
+      <div class="lightbox-meta">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 7</span>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Foto anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Foto siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Cerrar vista ampliada">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
-
-  <!-- Script para el desplazamiento automático y táctil del carrusel de trabajos -->
-  <script>
-    const carrusel = document.getElementById('autoCarrusel');
-    let autoScrollInterval;
-
-    function iniciarAutoScroll() {
-      if (!carrusel) return;
-      autoScrollInterval = setInterval(() => {
-        if (carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth - 10) {
-          carrusel.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          carrusel.scrollBy({ left: 320, behavior: 'smooth' });
-        }
-      }, 3000);
-    }
-
-    function detenerAutoScroll() {
-      clearInterval(autoScrollInterval);
-    }
-
-    if (carrusel) {
-      carrusel.addEventListener('touchstart', detenerAutoScroll, { passive: true });
-      carrusel.addEventListener('mouseenter', detenerAutoScroll);
-
-      carrusel.addEventListener('touchend', () => {
-        setTimeout(iniciarAutoScroll, 4000);
-      });
-      carrusel.addEventListener('mouseleave', () => {
-        setTimeout(iniciarAutoScroll, 4000);
-      });
-
-      iniciarAutoScroll();
-    }
-  </script>
 </body>
 </html>
